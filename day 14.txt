@@ -1,0 +1,374 @@
+^^ 23/12/2026^^
+134. Gas Station
+class Solution {
+    public int canCompleteCircuit(int[] gas, int[] cost) {
+        int totalTank = 0;
+        int currentTank = 0;
+        int start = 0;
+
+        for (int i = 0; i < gas.length; i++) {
+            int diff = gas[i] - cost[i];
+            totalTank += diff;
+            currentTank += diff;
+
+            if (currentTank < 0) {
+                start = i + 1;
+                currentTank = 0;
+            }
+        }
+
+        return totalTank >= 0 ? start : -1;
+    }
+}
+
+-----------------------------------------------------------------------------------
+1656. Design an Ordered Stream
+
+import java.util.ArrayList;
+import java.util.List;
+
+class OrderedStream {
+    private String[] stream;
+    private int ptr;
+
+    public OrderedStream(int n) {
+        this.stream = new String[n + 1];
+        this.ptr = 1;
+    }
+
+    public List<String> insert(int idKey, String value) {
+        stream[idKey] = value;
+        List<String> chunk = new ArrayList<>();
+
+        while (ptr < stream.length && stream[ptr] != null) {
+            chunk.add(stream[ptr]);
+            ptr++;
+        }
+
+        return chunk;
+    }
+}
+-----------------------------------------------------------------------------------
+2336. Smallest Number in Infinite Set
+
+import java.util.TreeSet;
+
+class SmallestInfiniteSet {
+    private int current;
+    private TreeSet<Integer> addedBack;
+
+    public SmallestInfiniteSet() {
+        current = 1;
+        addedBack = new TreeSet<>();
+    }
+
+    public int popSmallest() {
+        if (!addedBack.isEmpty()) {
+            return addedBack.pollFirst();
+        }
+        return current++;
+    }
+
+    public void addBack(int num) {
+        if (num < current) {
+            addedBack.add(num);
+        }
+    }
+}
+-----------------------------------------------------------------------------------
+Extension Pack for Java
+REGEX - Regular Expression
+> Its a common technique like looping
+> Supported lang: java, python, C#, javascript, SQL
+> Its used to search, match and validate strings, numbers and symbols.
+-------------------------------REGEX - Regular Expression---------------------------------------
+
+class Main{
+  public static void main(String[] args){
+    String s="123A45";
+    if(s.matches("[0-9]"))
+      System.out.println("Only numbers");
+    else
+      System.out.println("Contains character or symbols");
+  }
+}
+
+output
+Contains character or symbols
+-----------------------------------------------------------------------------------
+class Main{
+  public static void main(String[] args){
+    String s="Ngp.";
+    if(s.matches("a-zA-Z.+]"))
+      System.out.println("Only character");
+    else
+      System.out.println("invalid");
+  }
+}
+output
+invalid
+-----------------------------------------------------------------------------------
+class Main{
+  public static void main(String[] args){
+    String s="9876543210";
+    if(s.matches("[0-9]{10}"))
+      System.out.println("valid mobile number");
+    else
+      System.out.println("invalid mobile number");
+  }
+}
+output
+valid mobile number
+-----------------------------------------------------------------------------------
+
+// Password Validation
+// Conditions: Min 8 characters, Atlease one Uppercase, One lowercase, One digit
+class Main{
+  public static void main(String[] args){
+    String pass="Ngp12345";
+    String pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8}$";
+    if(pass.matches(pattern))
+      System.out.println("valid password");
+    else
+      System.out.println("invalid password");
+  }
+}
+output
+valid password
+-----------------------------------------------------------------------------------
+65. Valid Number
+class Solution {
+    public boolean isNumber(String s) {
+        return s.matches("[+-]?((\\d+(\\.\\d*)?)|(\\.\\d+))([eE][+-]?\\d+)?");
+    }
+}
+-----------------------------------------------------------------------------------
+
+enum in c example
+#include <stdio.h>
+
+// Define the enum
+enum TrafficLight {
+    RED,
+    YELLOW,
+    GREEN ,
+    PINK
+};
+
+int main() {
+    // Declare an enum variable and assign a value
+    enum TrafficLight signal =PINK;
+
+    if (signal ==PINK) {
+        printf("Go! (Value: %d)\n", signal);
+    }
+
+    return 0;
+}
+output
+Go! (Value: 7)
+-----------------------------------------------------------------------------------
+ENUM in java
+> full form is Enumeration
+> Its a special datatype
+> Its used fixed some constant
+> Its for type safety.
+-----------------------------------------ENUM in java------------------------------------------
+enum OrderStatus{
+  PLACED(101),SHIPPED(102),DELIVERED(103),CANCELLED(104);
+  int value;
+  OrderStatus(int value){
+    this.value=value;
+  }
+  int getValue(){
+    return value;
+  }
+}
+class Main{
+  public static void main(String[] args){
+    OrderStatus s=OrderStatus.CANCELLED;
+    switch(s)
+    {
+      case PLACED:
+      System.out.println("Order placed " +s.getValue());
+      break;
+      case SHIPPED:
+      System.out.println("Order shipped " +s.getValue());
+      break;
+      case DELIVERED:
+      System.out.println("Order delivered "  +s.getValue());
+      break;
+      case CANCELLED:
+      System.out.println("Order cancelled "  +s.getValue());
+      break;
+    }
+  }
+}
+output:
+Order cancelled 104
+-----------------------------------------------------------------------------------
+file handling
+> In java file handling should be with in exception handling. Otherwise it return compilation error
+
+import java.io.*;
+class Main
+{
+public static void main(String args[])
+{
+File inFile=new File("Stu.txt");
+File outFile=new File("dhaaru.txt");
+try
+{
+FileReader ins=new FileReader(inFile);
+FileWriter outs=new FileWriter(outFile);
+int ch;
+while((ch=ins.read())!= -1)
+{
+   outs.write((char)ch + "*");
+}
+ins.close();
+outs.close();
+}
+catch(Exception ex)
+{
+System.out.println("Done");
+}
+}
+}
+output
+K*A*M*A*L*I*N*I* *V*
+*
+*K*A*N*I*M*O*Z*H*I* *M*
+*
+*D*H*A*R*A*N*I* *N*
+*
+*D*H*A*K*S*H*A*Y*I*N*I* *M*
+*
+*I*N*I*K*A* *R*S*
+-----------------------------------------------------------------------------------
+import java.io.*;
+class Main
+{ public static void main(String args[])
+{
+try
+{
+FileInputStream inFile=new FileInputStream("Main.java");
+int b;
+while((b=inFile.read())!= -1)
+{
+System.out.print((char)b);
+}
+inFile.close();
+}
+catch(Exception ex)
+{}
+System.out.println("Done");
+}
+}
+
+output
+import java.io.*;
+class Main
+{ public static void main(String args[])
+{
+try
+{
+FileInputStream inFile=new FileInputStream("Main.java");
+int b;
+while((b=inFile.read())!= -1)
+{
+System.out.print((char)b);
+}
+inFile.close();
+}
+catch(Exception ex)
+{}
+System.out.println("Done");
+}
+}
+-----------------------------------------------------------------------------------
+online gdb
+import java.io.*;
+import javax.swing.filechooser.FileSystemView;
+class Main
+{
+public static void main(String args[])
+{
+try
+{
+FileSystemView fsv=FileSystemView.getFileSystemView();
+File[] drives=File.listRoots();
+if(drives.length>0 && drives!=null)
+{
+for(File drive:drives)
+{
+System.out.println("-----------");
+System.out.println("Driver Name: " + drive);
+System.out.println("type of drive: " +fsv.getSystemTypeDescription(drive));
+System.out.println(" Total Space: " + drive.getTotalSpace()/(1024*1024*1024) + "GB");
+System.out.println(" Free Space: " + drive.getFreeSpace()/(1024*1024*1024) + "GB");
+System.out.println(" Usable Space: " + drive.getUsableSpace()/(1024*1024*1024) + "GB");
+}
+}
+}
+catch(Exception e) {}
+}
+}
+-----------------------------------------------------------------------------------
+import java.io.File;
+class Main
+{
+public static void main(String args[])
+{
+try
+{
+File folder=new File("C:\\NGP");
+File[] files=folder.listFiles();
+for(File f:files)
+{
+if(f.isFile())
+System.out.println("File: "+f.getName());
+else if(f.isDirectory())
+System.out.println("Folder: "+f.getName());
+}
+}
+catch(Exception e) {}
+}}
+-----------------------------------------serialization------------------------------------------
+import java.io.*;
+class Main1
+{
+public static void main(String args[])
+{
+try
+{
+// Deserialization
+ObjectInputStream in=new ObjectInputStream(new
+FileInputStream("Employee.txt"));
+Employee e=(Employee) in.readObject();
+System.out.println("Emp ID : " + e.id);
+System.out.println("Emp Name: " + e.name);
+in.close();
+}
+catch(Exception e) {}
+}
+}
+_________-
+import java.io.*;
+class Main
+{
+public static void main(String args[])
+{
+try
+{
+Employee e=new Employee(1001, "Vidhul");
+// Serialization
+ObjectOutputStream out=new ObjectOutputStream(new FileOutputStream("Employee.txt"));
+out.writeObject(e);
+out.close();
+System.out.println("Written successfully");
+}
+catch(Exception e) {}
+}
+}
+---------------------------------------------------------------------------------------------------------------
