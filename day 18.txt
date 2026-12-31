@@ -1,0 +1,294 @@
+30/12/2026
+-------------------------------
+https://github.com/VijayaMithun/NGP-Dec-2026
+-------------------------------
+Recursion
+	> A function / method call itself
+	> can avoid looping
+> It has two terms:
+	1. Base condition
+		- Specifies when recursion should stop.
+		-Prevents infinite method calls.
+	2. Recursive call
+		- Each call should move towards the base condition
+
+Disadvantage
+	> Occupy more memory space
+-----------------------------------------------------------------------------------
+Recursion(sum of natural numbers)
+
+import java.util.*;
+public class Main {
+    public static int sumNums(int n) {
+      if(n==0) return 0;//base case
+      return n+sumNums(n-1); //recursive call
+    }
+     public static void main(String[] args) { //entry point
+      System.out.println("Sum of natural numbers:"+sumNums(10));
+     }
+}
+OUTPUT:
+Sum of natural numbers:55
+-----------------------------------------------------------------------------------
+Recursion(factorial numbers)
+
+import java.util.*;
+public class Main {
+    public static int fact(int n) {
+      if(n==1) return 1;//base case
+      return n*fact(n-1); //recursive call
+    }
+     public static void main(String[] args) {
+      System.out.println("factorial numbers: "+fact(5));
+     }
+}
+OUTPUT:
+factorial numbers: 120
+-----------------------------------------------------------------------------------
+import java.util.*;
+public class Main {
+    public static void print(int n) {
+      if(n==0) return ;//base case
+      System.out.print(n+ " ");
+      print(n-1);
+    }
+     public static void main(String[] args) {
+      print(10);
+     }
+}
+OUTPUT:
+10 9 8 7 6 5 4 3 2 1
+----------------------------------------------------------------------------------
+
+import java.util.*;
+public class Main {
+    public static boolean isPalindrome(String s,int left,int right){
+      if(left>=right) return true; //base case
+      if(s.charAt(left)!=s.charAt(right)) return false;
+     return isPalindrome(s,left+1,right-1); //recursive call
+    }
+     public static void main(String[] args) {
+      String s="LIRIL";
+      System.out.println(isPalindrome(s,0,s.length()-1));
+     }
+}
+output
+true
+-----------------------------------------------------------------------------------
+394. Decode String
+
+class Solution {
+    int idx=0;
+    public String decode(String s) {
+        StringBuilder res=new StringBuilder();
+        while(idx<s.length() && s.charAt(idx)!=']'){
+            int cnt=0;
+            char ch=s.charAt(idx);
+            if(Character.isDigit(ch)){
+                 cnt=0;
+                while(idx<s.length() && Character.isDigit(s.charAt(idx))){
+                    cnt=cnt*10+(s.charAt(idx)-'0');
+                    idx++;
+                }
+                idx++; // to ignore [
+                String de=decode(s);
+                idx++ ;
+                for(int i=0;i<cnt;i++)
+                    res.append(de);
+            }
+            else{
+                res.append(ch);
+                idx++;
+ 
+            }
+        }
+        return res.toString();
+    }
+    public String decodeString(String s){
+        return decode(s);
+    }
+}
+-----------------------------------------------------------------------------------
+390. Elimination Game
+
+class Solution {
+    static int eliminate(int n,boolean left){
+        if(n==1) return 1;
+        int res=2*eliminate(n/2,!left);
+        if(!left && n%2==0) res=res-1;
+            return res;
+    }
+    public int lastRemaining(int n) {
+        return eliminate(n,true);
+    }
+} 
+-----------------------------------------------------------------------------------
+233. Number of Digit One
+
+class Solution {
+    int count(int n,long idx){
+        if(idx>n) return 0;
+        long h=n/(idx*10);
+        long l=n%idx;
+        long cur=(n/idx)%10;
+        long res;
+        if(cur==0) res=h*idx;
+        else if(cur==1) res=h*idx+l+1;
+        else res=(h+1)*idx;
+        return (int)res+count(n,idx*10);
+    }
+    public int countDigitOne(int n) {
+        return count(n,1);
+    }
+}
+----------------------------------------------------------------------------------
+3894. Traffic Signal Color
+
+class Solution {
+    public String trafficSignal(int timer) {
+        if(timer==0){
+            return "Green";
+        }
+        else if(timer==30){
+            return "Orange";
+        }
+        else if(30<timer && timer<=90){
+            return"Red";
+        }
+       else
+            return "Invalid";
+    }
+}
+-----------------------------------------------------------------------------------
+779. K-th Symbol in Grammar
+
+class Solution {
+    public int kthGrammar(int n, int k) {
+        if(n==1) return 0;
+        int p=(int)Math.pow(2,n-2);
+        if(k<=p)
+            return kthGrammar(n-1,k);
+        else
+            return 1-kthGrammar(n-1,k-p);
+    }
+}
+-----------------------------------------------------------------------------------
+2094. Finding 3-Digit Even Numbers
+
+class Solution {
+TreeSet<Integer> set=new TreeSet<>();
+void generate(int[] arr, int num, int cnt, int i,int j){
+if(cnt==3)
+{
+if(num%2==0) set.add(num);
+return;
+}
+for(int k=0;k<arr.length;k++){
+if(cnt==0 && arr[k]==0) continue;
+if(cnt==2 && arr[k]%2!=0) continue;
+if(cnt==1 && k==i) continue;
+if(cnt==2 && (k==i|| k==j)) continue;
+if(cnt==1)
+generate(arr, num * 10 + arr[k], cnt + 1, i, k);
+else if(cnt==0)
+generate(arr, num * 10 + arr[k], cnt + 1, k, j);
+else
+generate(arr, num * 10 + arr[k], cnt + 1, i, j);
+}
+}
+public int[] findEvenNumbers(int[] digits) {
+generate(digits,0,0,0,0);
+return
+set.stream().mapToInt(Integer::intValue).toArray(); 
+}
+}
+-----------------------------------------------------------------------------------
+// Power of a number (Exponentiation) using recursion
+public class Main
+{
+public static int power(int base, int exp)
+{
+if(exp==0) return 1;
+return base*power (base, exp-1);
+}
+public static void main(String[] args) // Entry point
+{
+System.out.println(power(2,4));
+}
+}
+output
+16
+-----------------------------------------------------------------------------------
+1922. Count Good Numbers
+
+class Solution {
+static int mod=(int)1e9+7; // (10^9 +7)
+public static long pow(long a,long b)
+{
+if(b==0) return 1;
+long temp= pow(a,b/2);
+if(b%2==0) return (temp*temp)%mod;
+else return (a*temp*temp)%mod;
+}
+public int countGoodNumbers (long n) {
+long even=(n+1)/2, odd=n/2;
+long a=pow(4,odd)%mod;
+long b=pow(5,even)%mod;
+return (int)((a*b)%mod);
+}
+}
+-----------------------------------------------------------------------------------
+Team 3 project
+https://docs.google.com/document/d/1zrv7vz4SKhZy0L7mnMMIOlL5qPzUmEhT/edit?usp=sharing&ouid=112533304306480686741&rtpof=true&sd=true
+_____________________________
+Team 4 project
+https://docs.google.com/document/d/15hAHZmzBv2LU_5dr2FmDrbEbBM-vgmJ3/edit?usp=sharing&ouid=112533304306480686741&rtpof=true&sd=true
+--------------------------------------------------------------------------
+3842. Toggle Light Bulbs
+class Solution {
+    public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
+        boolean[] isOn = new boolean[101];
+
+        for (int i = 0; i < bulbs.size(); i++) {
+            int b = bulbs.get(i);
+            isOn[b] = !isOn[b];
+        }
+
+        List<Integer> ans = new ArrayList<>();
+        for (int i = 1; i <= 100; i++) {
+            if (isOn[i]) {
+                ans.add(i);
+            }
+        }
+
+        return ans;
+    }
+}
+-----------------------------------------------------------------------------------
+2053. Kth Distinct String in an Array
+class Solution {
+    public String kthDistinct(String[] arr, int k) {
+        for (int i = 0; i < arr.length; i++) {
+            int count = 0;
+            for (int j = 0; j < arr.length; j++) {
+                if (arr[i].equals(arr[j])) {
+                    count++;
+                }
+            }
+            if (count == 1) {
+                k--;
+                if (k == 0) return arr[i];
+            }
+        }
+        return "";
+    }
+}
+-----------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
